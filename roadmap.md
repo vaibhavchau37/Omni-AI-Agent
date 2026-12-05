@@ -2,3 +2,5 @@
 - [x] Verify page fit, navigation, and composer visibility at phone, tablet, and desktop sizes.
 - [x] Remove Lovable's default tab icon and OmniAgent's name from the browser tab.
 - [x] Use the uploaded lightning symbol as the browser-tab icon.
+- [ ] Build a responsive sign-in and account-creation experience with email-only accounts and password recovery.
+- [ ] Apply the selected guest/admin access model and verify sign-in end to end.
