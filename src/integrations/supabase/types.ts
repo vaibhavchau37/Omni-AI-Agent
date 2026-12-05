@@ -28,6 +28,7 @@ export type Database = {
           session_id: string
           task_success: boolean | null
         }
+        ComputedFields: never
         Insert: {
           agent_role?: string | null
           confidence?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           total_steps: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_steps?: number | null
           created_at?: string
@@ -103,6 +105,7 @@ export type Database = {
           session_id: string
           user_approved: boolean | null
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number | null
           created_at?: string
@@ -142,6 +145,7 @@ export type Database = {
           task_type: string
           threshold_used: number | null
         }
+        ComputedFields: never
         Insert: {
           action_taken: string
           confidence_score: number
@@ -174,6 +178,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -202,6 +207,7 @@ export type Database = {
           session_id: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -229,6 +235,7 @@ export type Database = {
           retry_count: number | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           alternative_strategy?: string | null
           created_at?: string
@@ -264,8 +271,9 @@ export type Database = {
           status: string | null
           task_description: string | null
           task_name: string
-          workflow_steps: Json
+          workflow_steps: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           execution_time_ms?: number | null
@@ -278,7 +286,7 @@ export type Database = {
           status?: string | null
           task_description?: string | null
           task_name: string
-          workflow_steps: Json
+          workflow_steps: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -292,7 +300,7 @@ export type Database = {
           status?: string | null
           task_description?: string | null
           task_name?: string
-          workflow_steps?: Json
+          workflow_steps?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -304,6 +312,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
