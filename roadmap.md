@@ -3,4 +3,5 @@
 - [x] Remove Lovable's default tab icon and OmniAgent's name from the browser tab.
 - [x] Use the uploaded lightning symbol as the browser-tab icon.
 - [ ] Build a responsive sign-in and account-creation experience with email-only accounts and password recovery.
-- [ ] Apply the selected guest/admin access model and verify sign-in end to end.
+- [ ] Require sign-in for all users and limit Admin mode to a backend-verified admin role.
+- [ ] Assign admin access to the email address confirmed by the owner and verify sign-in end to end.
