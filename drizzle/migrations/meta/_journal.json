@@ -8,6 +8,13 @@
       "when": 1795706577793,
       "tag": "0000_restrict_summary_inserts_to_service_role",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797098458939,
+      "tag": "0001_secure_admin_roles",
+      "breakpoints": true
     }
   ]
 }
