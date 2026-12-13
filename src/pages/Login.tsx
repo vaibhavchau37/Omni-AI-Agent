@@ -364,7 +364,7 @@ const Login = () => {
             </p>
           )}
           {mode === "signup" && (
-            <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
+      <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
               You’ll receive an email to confirm your address before your first sign-in.
             </p>
           )}

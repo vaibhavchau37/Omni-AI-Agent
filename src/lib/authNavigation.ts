@@ -1,13 +1,13 @@
 export const safeReturnPath = (value: string | null, origin = window.location.origin) => {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/app";
 
   try {
     const destination = new URL(value, origin);
-    if (destination.origin !== origin) return "/";
-    if (destination.pathname === "/login" || destination.pathname === "/reset-password") return "/";
+    if (destination.origin !== origin) return "/app";
+    if (destination.pathname === "/login" || destination.pathname === "/reset-password") return "/app";
     return `${destination.pathname}${destination.search}${destination.hash}`;
   } catch {
-    return "/";
+    return "/app";
   }
 };
 
