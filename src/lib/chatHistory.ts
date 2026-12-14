@@ -1,5 +1,6 @@
 import type { Artifact } from "@/lib/artifacts";
 import type { UploadedFile } from "@/services/artifactService";
+import { accountStorageKey } from "@/lib/accountScope";
 
 export interface StoredMessage {
   id: string;
@@ -31,7 +32,7 @@ const MAX_SESSIONS = 40;
 const read = (): ChatSession[] => {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(accountStorageKey(KEY));
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? (parsed as ChatSession[]) : [];
   } catch {
@@ -41,11 +42,11 @@ const read = (): ChatSession[] => {
 
 const write = (sessions: ChatSession[]) => {
   try {
-    localStorage.setItem(KEY, JSON.stringify(sessions.slice(0, MAX_SESSIONS)));
+    localStorage.setItem(accountStorageKey(KEY), JSON.stringify(sessions.slice(0, MAX_SESSIONS)));
   } catch {
     // storage full — drop oldest half and retry once
     try {
-      localStorage.setItem(KEY, JSON.stringify(sessions.slice(0, Math.floor(MAX_SESSIONS / 2))));
+      localStorage.setItem(accountStorageKey(KEY), JSON.stringify(sessions.slice(0, Math.floor(MAX_SESSIONS / 2))));
     } catch {
       /* ignore */
     }
@@ -122,7 +123,7 @@ export const deleteSession = (id: string) => {
 
 export const clearAllSessions = () => {
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(accountStorageKey(KEY));
   } catch {
     /* ignore */
   }

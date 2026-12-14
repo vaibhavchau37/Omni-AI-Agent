@@ -19,6 +19,7 @@ export type AgentRole = AgentRoleId;
 interface ControlBarProps {
   agentRole: AgentRole;
   onRoleChange: (role: AgentRole) => void;
+  isAdmin: boolean;
   isSimulation: boolean;
   onSimulationToggle: () => void;
   currentLanguage: "en-US" | "hi-IN" | "auto";
@@ -44,6 +45,7 @@ const languages = [
 export const ControlBar = ({
   agentRole,
   onRoleChange,
+  isAdmin,
   isSimulation,
   onSimulationToggle,
   currentLanguage,
@@ -58,7 +60,7 @@ export const ControlBar = ({
       <div className="mx-auto flex w-full max-w-4xl flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
         {/* Role Pills */}
         <div className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border/40 bg-secondary/50 p-0.5 scrollbar-none">
-          {roles.map((role) => {
+          {roles.filter((role) => role.id !== "admin_agent" || isAdmin).map((role) => {
             const Icon = role.icon;
             const isActive = agentRole === role.id;
             

@@ -8,6 +8,7 @@ import {
   Settings,
   Trash2,
   X,
+  LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,8 @@ interface ChatSidebarProps {
   onSelect: (session: ChatSession) => void;
   onNewChat: () => void;
   onOpenSettings: () => void;
+  email: string;
+  onSignOut: () => void;
 }
 
 export const ChatSidebar = ({
@@ -49,6 +52,8 @@ export const ChatSidebar = ({
   onSelect,
   onNewChat,
   onOpenSettings,
+  email,
+  onSignOut,
 }: ChatSidebarProps) => {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [search, setSearch] = useState("");
@@ -87,7 +92,7 @@ export const ChatSidebar = ({
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
             <MessageSquare className="h-4 w-4" />
           </div>
-          <span className="font-display text-base font-semibold text-foreground">OmniAgent</span>
+          <div className="min-w-0"><span className="block font-display text-base font-semibold text-foreground">OmniAgent</span><span className="block max-w-[190px] truncate text-[11px] text-muted-foreground">{email}</span></div>
         </div>
         <Button className="w-full justify-start gap-2" onClick={createNewChat}>
           <Plus className="h-4 w-4" />
@@ -228,6 +233,10 @@ export const ChatSidebar = ({
         <Button variant="ghost" className="w-full justify-start gap-2 text-sm" onClick={openSettings}>
           <Settings className="h-4 w-4" />
           Settings
+        </Button>
+        <Button variant="ghost" className="w-full justify-start gap-2 text-sm text-muted-foreground" onClick={onSignOut}>
+          <LogOut className="h-4 w-4" />
+          Sign out
         </Button>
       </div>
     </div>
